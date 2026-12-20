@@ -12,6 +12,8 @@ from pathlib import Path
 import polars as pl
 import yfinance as yf
 
+from nse_eod_pipeline.calendar import filter_trading_days
+
 SCHEMA: dict[str, pl.DataType] = {
     "date": pl.Date,
     "symbol": pl.Categorical,

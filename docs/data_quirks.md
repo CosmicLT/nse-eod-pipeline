@@ -11,3 +11,5 @@ the log a future reader (or you, six months from now) will want.
   - Prices on the row are plausible (~Rs.1290) but the date is a weekend.
   - Action: point-in-time validation must filter against the NSE trading
     calendar, not just trust the source.
+  - Status: FIXED in calendar.py (filter_trading_days). Ingestion now
+    drops weekend and holiday bars before writing Parquet.
