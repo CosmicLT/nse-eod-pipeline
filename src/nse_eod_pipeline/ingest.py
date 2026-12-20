@@ -50,6 +50,11 @@ def fetch_daily(symbol: str, start: dt.date, end: dt.date) -> pl.DataFrame:
 
     pdf = pdf.reset_index()
     pdf.columns = [str(c).lower().replace(" ", "_") for c in pdf.columns]
+    # yfinance returns tz-aware Asia/Kolkata timestamps. Casting tz-aware
+    # datetime to pl.Date goes through UTC and shifts IST dates back one
+    # day (Mon -> Sun). Strip tz so the local date is preserved.
+    if getattr(pdf["date"].dt, "tz", None) is not None:
+        pdf["date"] = pdf["date"].dt.tz_localize(None)
 
     df = pl.from_pandas(pdf)
     df = (
@@ -65,6 +70,7 @@ def fetch_daily(symbol: str, start: dt.date, end: dt.date) -> pl.DataFrame:
         )
         .select(COLUMNS)
     )
+    df = filter_trading_days(df)
     return df
 
 
