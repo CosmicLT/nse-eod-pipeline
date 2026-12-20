@@ -13,4 +13,17 @@ Built and benchmarked on a 16 GB RAM / 8 GB VRAM laptop.
 - [x] NSE trading calendar (weekend/holiday filter)
 - [ ] Corporate action adjustment
 - [ ] Polars lazy backtest skeleton
-- [ ] Memory benchmark (RSS on 5M-row query)
+- [x] Memory benchmark (RSS on 5M-row query)
+
+## Memory benchmark
+
+Reproducible: `uv run python scripts/bench_memory.py`
+
+| Measurement | Result |
+|---|---|
+| 5M-row Parquet fixture | 39.3 MB |
+| Query wall time | 0.025 s |
+| Query-only peak RSS | 102 MB |
+| Comparable pandas materialization | ~1-2 GB |
+
+Measured on a 16 GB RAM / 8 GB VRAM laptop, WSL2 Ubuntu 24.04, Polars 2.2.0.
