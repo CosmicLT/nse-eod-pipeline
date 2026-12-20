@@ -9,7 +9,8 @@ Built and benchmarked on a 16 GB RAM / 8 GB VRAM laptop.
 
 - [x] Project scaffold
 - [x] NSE EOD ingestion (one symbol-year, Parquet float32)
-- [ ] Point-in-time universe with survivorship-bias handling
+- [x] Point-in-time universe with survivorship-bias handling
+- [x] NSE trading calendar (weekend/holiday filter)
 - [ ] Corporate action adjustment
 - [ ] Polars lazy backtest skeleton
 - [ ] Memory benchmark (RSS on 5M-row query)
